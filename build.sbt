@@ -6,7 +6,7 @@ scalaVersion := "2.11.2"
 
 scalaOrganization := "org.scala-lang.virtualized"
 
-resolvers += Resolver.sonatypeRepo("snapshots")
+resolvers += "Local Repo" at (baseDirectory.value / "lib-repo").toURI.toString
 
 //libraryDependencies += "org.scala-lang.lms" %% "lms-core" % "1.0.0-SNAPSHOT"
 
@@ -29,9 +29,6 @@ scalacOptions += "-feature"
 parallelExecution in Test := false
 
 initialCommands in console := "import scala.lms.black._; import repl._; import eval._; def assertResult(expected: Any)(actual: Any) = assert (expected==actual)"
-
-resolvers += "Sonatype OSS Snapshots" at
-  "https://oss.sonatype.org/content/repositories/snapshots"
 
 libraryDependencies += "com.storm-enroute" %% "scalameter" % "0.8.2"
 
